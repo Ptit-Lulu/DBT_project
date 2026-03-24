@@ -1,0 +1,17 @@
+version: 2
+
+models:
+    - name: stg_orders
+      columns:
+        - name: orders_id
+        - name: orders_customer
+        - name : ordered_at
+        - name : orders_store_id
+        - name : orders_subtotal
+        - name : orders_tax_paid
+        - name : orders_order_total
+
+#models : Contient la liste des modèles documentés.
+#name : Le nom du modèle, correspondant au fichier SQL.
+#columns :
+#name : Le nom de la colonne du modèle.
