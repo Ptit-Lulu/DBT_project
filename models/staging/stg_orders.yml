@@ -1,15 +1,32 @@
 version: 2
 
 models:
-    - name: stg_orders
-      columns:
-        - name: orders_id
-        - name: orders_customer
-        - name : ordered_at
-        - name : orders_store_id
-        - name : orders_subtotal
-        - name : orders_tax_paid
-        - name : orders_order_total
+  - name: stg_orders
+    columns:
+      - name: order_id          # ✅ correspond au nom dans le SELECT du modèle
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id       # ✅ correspond au nom dans le SELECT du modèle
+        tests:
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+
+      - name: order_date        # ✅ ordered_at est renommé en order_date dans le modèle
+        tests:
+          - not_null
+
+      - name: store_id          # ✅ nom exact du modèle
+
+      - name: subtotal
+
+
+      - name: tax_paid
+
+      - name: order_total
+
 
 #models : Contient la liste des modèles documentés.
 #name : Le nom du modèle, correspondant au fichier SQL.
